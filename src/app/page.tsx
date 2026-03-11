@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -45,13 +44,19 @@ export default function Home() {
             <div className="relative w-72 h-72 lg:w-96 lg:h-96">
               <div className="absolute inset-0 bg-accent rounded-full blur-3xl opacity-20 animate-pulse" />
               <div className="relative w-full h-full rounded-2xl overflow-hidden border-4 border-white shadow-2xl rotate-3 hover:rotate-0 transition-transform duration-500">
-                <Image
-                  src={profileImg?.imageUrl || ""}
-                  alt="Narreddy Meghana Profile"
-                  fill
-                  className="object-cover"
-                  data-ai-hint="professional student"
-                />
+                {profileImg?.imageUrl ? (
+                  <Image
+                    src={profileImg.imageUrl}
+                    alt="Narreddy Meghana Profile"
+                    fill
+                    className="object-cover"
+                    data-ai-hint="professional student"
+                  />
+                ) : (
+                  <div className="w-full h-full bg-muted flex items-center justify-center">
+                    <Code2 className="h-12 w-12 text-muted-foreground" />
+                  </div>
+                )}
               </div>
               <div className="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl border hidden lg:block">
                 <div className="flex items-center gap-4">
