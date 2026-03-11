@@ -1,52 +1,64 @@
 
-import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Github, ExternalLink } from "lucide-react";
+import { Github, Briefcase, Calendar } from "lucide-react";
 import Link from "next/link";
 
 interface ProjectCardProps {
   title: string;
-  description: string;
+  role: string;
+  duration: string;
+  jobDescription: string[];
   tech: string[];
-  imageUrl: string;
   githubUrl: string;
 }
 
-export function ProjectCard({ title, description, tech, imageUrl, githubUrl }: ProjectCardProps) {
+export function ProjectCard({ title, role, duration, jobDescription, tech, githubUrl }: ProjectCardProps) {
   return (
-    <div className="group bg-card rounded-2xl overflow-hidden border shadow-md hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 flex flex-col h-full">
-      <div className="relative h-48 sm:h-56 overflow-hidden">
-        <Image
-          src={imageUrl}
-          alt={title}
-          fill
-          className="object-cover transition-transform duration-700 group-hover:scale-110"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-          <Button asChild size="sm" variant="secondary" className="rounded-full shadow-lg">
+    <div className="group bg-white rounded-2xl overflow-hidden border border-border shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col p-8">
+      <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
+        <div className="space-y-4 flex-grow">
+          <div className="space-y-1">
+            <h3 className="text-2xl font-headline font-bold text-primary group-hover:text-accent transition-colors leading-tight">
+              {title}
+            </h3>
+            <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground font-medium">
+              <div className="flex items-center gap-1.5">
+                <Briefcase className="h-4 w-4 text-accent" />
+                <span>{role}</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <Calendar className="h-4 w-4 text-accent" />
+                <span>{duration}</span>
+              </div>
+            </div>
+          </div>
+
+          <ul className="space-y-3 pl-1">
+            {jobDescription.map((item, i) => (
+              <li key={i} className="flex items-start gap-3 text-muted-foreground leading-relaxed">
+                <div className="h-1.5 w-1.5 rounded-full bg-accent mt-2 shrink-0" />
+                <span className="text-[15px]">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="flex flex-col gap-4 shrink-0 sm:w-auto">
+          <Button asChild variant="outline" size="sm" className="rounded-full border-primary/20 hover:bg-primary/5 px-6">
             <Link href={githubUrl} target="_blank" className="flex items-center gap-2">
-              <Github className="h-4 w-4" /> View Code
+              <Github className="h-4 w-4" /> Repository
             </Link>
           </Button>
         </div>
       </div>
       
-      <div className="p-6 space-y-4 flex flex-col flex-grow">
-        <div className="space-y-2">
-          <h3 className="text-xl font-headline font-bold text-primary group-hover:text-accent transition-colors">{title}</h3>
-          <p className="text-muted-foreground text-sm line-clamp-3">
-            {description}
-          </p>
-        </div>
-        
-        <div className="flex flex-wrap gap-2 mt-auto pt-4">
-          {tech.map((t) => (
-            <Badge key={t} variant="outline" className="text-[10px] uppercase tracking-wider bg-background/50 border-accent/20 text-primary font-medium">
-              {t}
-            </Badge>
-          ))}
-        </div>
+      <div className="flex flex-wrap gap-2 mt-8 pt-6 border-t border-muted">
+        {tech.map((t) => (
+          <Badge key={t} variant="secondary" className="px-3 py-1 text-[11px] uppercase tracking-wider bg-accent/10 text-primary hover:bg-accent/20 border-none">
+            {t}
+          </Badge>
+        ))}
       </div>
     </div>
   );
