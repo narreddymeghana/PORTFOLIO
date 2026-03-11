@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -130,7 +130,7 @@ export default function Contact() {
               <CardContent className="p-6 font-mono text-[11px] space-y-2 text-accent/80 overflow-y-auto max-h-[300px]">
                 {logs.map((log, i) => (
                   <p key={i} className="animate-in fade-in slide-in-from-left-2 duration-300">
-                    <span className="text-white/20">>>></span> {log}
+                    <span className="text-white/20">{" >>> "}</span> {log}
                   </p>
                 ))}
                 <div className="w-1.5 h-3 bg-accent/40 animate-pulse inline-block" />
