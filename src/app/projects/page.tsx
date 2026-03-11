@@ -62,11 +62,11 @@ export default function Projects() {
         <div className="text-center space-y-4">
           <h1 className="text-4xl lg:text-5xl font-headline font-bold text-primary tracking-tight">Technical Portfolio</h1>
           <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-            Impact-driven software engineering projects focused on scalability, performance, and user experience.
+            Impact-driven software engineering projects focused on scalability, performance, and architecture.
           </p>
         </div>
 
-        <div className="grid gap-12 lg:gap-16">
+        <div className="grid gap-10">
           {projects.map((project, idx) => (
             <div key={project.title} className="animate-fade-in" style={{ animationDelay: `${idx * 150}ms` }}>
               <ProjectCard {...project} />
