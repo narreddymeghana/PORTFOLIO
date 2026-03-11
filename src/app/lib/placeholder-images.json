@@ -1,0 +1,35 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "profile",
+      "description": "Professional profile picture",
+      "imageUrl": "https://picsum.photos/seed/42/400/400",
+      "imageHint": "professional student"
+    },
+    {
+      "id": "project-1",
+      "description": "Smart Campus Collaboration Hub",
+      "imageUrl": "https://picsum.photos/seed/101/600/400",
+      "imageHint": "campus collaboration"
+    },
+    {
+      "id": "project-2",
+      "description": "EduDisaster Platform",
+      "imageUrl": "https://picsum.photos/seed/102/600/400",
+      "imageHint": "disaster preparedness"
+    },
+    {
+      "id": "project-3",
+      "description": "Lost and Found Portal",
+      "imageUrl": "https://picsum.photos/seed/103/600/400",
+      "imageHint": "lost found"
+    },
+    {
+      "id": "project-4",
+      "description": "Task Scheduler",
+      "imageUrl": "https://picsum.photos/seed/104/600/400",
+      "imageHint": "task scheduling"
+    }
+  ]
+}
